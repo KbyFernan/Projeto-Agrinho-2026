@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fazenda do Futuro – Produzir Hoje Sem Destruir o Amanhã</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <section class="hero">
+      <div class="topbar">
+        <div>
+          <h1>Fazenda do Futuro – Produzir Hoje Sem Destruir o Amanhã</h1>
+          <p class="subtitle">
+            Administre sua fazenda com equilíbrio entre produção agrícola, preservação ambiental, uso da água e lucro.
+            Sobreviva por 100 anos agrícolas sem esgotar os recursos.
+          </p>
+        </div>
+        <div class="badge" id="badgeYear">Ano 1 • Estação Ideal</div>
+      </div>
+    </section>
+
+    <section class="panel start-screen" id="startScreen">
+      <h2>Bem-vindo à Fazenda do Futuro</h2>
+      <p>
+        Sua missão é tomar decisões sustentáveis, enfrentar eventos aleatórios e manter a fazenda viva por 100 anos agrícolas.
+      </p>
+      <button class="btn-green" id="startBtn">▶ Iniciar Jogo</button>
+      <p class="footer-note">Dica: equilíbrio é mais importante do que crescimento rápido.</p>
+    </section>
+
+    <div id="gameContent" class="hidden">
+      <section class="grid">
+        <div class="panel farm-visual">
+          <img class="farm-bg" id="farmImage" src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1400&q=80" alt="Paisagem de fazenda" />
+          <div class="overlay-layer"></div>
+          <div class="farm-caption" id="farmCaption">Paisagem inspirada em fazenda e natureza</div>
+        </div>
+
+        <div class="panel">
+          <div class="stats">
+            <div class="stat">
+              <div class="label"><span>Produção</span><span id="productionValue">50%</span></div>
+              <div class="bar"><div class="fill production" id="productionBar"></div></div>
+            </div>
+            <div class="stat">
+              <div class="label"><span>Meio ambiente</span><span id="environmentValue">70%</span></div>
+              <div class="bar"><div class="fill environment" id="environmentBar"></div></div>
+            </div>
+            <div class="stat">
+              <div class="label"><span>Água</span><span id="waterValue">70%</span></div>
+              <div class="bar"><div class="fill water" id="waterBar"></div></div>
+            </div>
+            <div class="stat">
+              <div class="label"><span>Lucro</span><span id="profitValue">50%</span></div>
+              <div class="bar"><div class="fill profit" id="profitBar"></div></div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn-green" onclick="action('plantar')">🌱 Plantar mais culturas</button>
+            <button class="btn-blue" onclick="action('irrigar')">💧 Irrigar plantações</button>
+            <button class="btn-yellow" onclick="action('fertilizante')">🧪 Usar fertilizantes</button>
+            <button class="btn-teal" onclick="action('preservar')">🌳 Preservar áreas verdes</button>
+            <button class="btn-purple" style="grid-column:1/-1" onclick="action('tecnologia')">⚙️ Investir em tecnologia sustentável</button>
+          </div>
+
+          <div class="status-row">
+            <span class="pill" id="turnInfo">Turno: 1</span>
+            <span class="pill" id="profitStreak">Lucro baixo: 0 turnos</span>
+            <span class="pill" id="goalInfo">Meta: sobreviver 20 anos agrícolas</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid" style="margin-top:18px">
+        <div class="panel">
+          <h3 class="section-title">Evolução da Fazenda</h3>
+          <canvas id="chartCanvas" width="800" height="360"></canvas>
+        </div>
+
+        <div class="panel">
+          <h3 class="section-title">Estatísticas da Gestão</h3>
+          <div class="stats-list" id="statsList"></div>
+
+          <div class="presentation-box" id="presentationBox">
+            <h4>Modo Feira de Ciências</h4>
+            <p id="presentationText">Clique no botão para ativar explicações educativas.</p>
+            <button class="btn-blue small-btn" id="presentationBtn" onclick="togglePresentation()">Modo Feira de Ciências</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" style="margin-top:18px">
+        <div class="info">
+          <div class="card">
+            <p class="year" id="eventTitle">Bem-vindo à Fazenda do Futuro!</p>
+            <div class="log" id="log"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <button id="musicBtn" class="music-btn" onclick="toggleMusic()" aria-label="Alternar música">
+    🎵
+  </button>
+
+  <div class="overlay" id="overlay">
+    <div class="modal final-panel">
+      <h2 class="result" id="finalTitle">Fim de jogo</h2>
+      <p id="finalText"></p>
+
+      <div class="final-grid">
+        <div class="final-card">
+          <h3>Relatório Inteligente</h3>
+          <p id="finalReport"></p>
+        </div>
+
+        <div class="final-card">
+          <h3>Conquistas</h3>
+          <div id="finalAchievements" class="achievement-list"></div>
+        </div>
+      </div>
+
+      <div class="final-grid">
+        <div class="final-card">
+          <h3>Gráfico Final</h3>
+          <canvas id="finalChartCanvas" width="780" height="300"></canvas>
+        </div>
+
+        <div class="final-card">
+          <h3>Resumo de Resultados</h3>
+          <p id="finalScores"></p>
+          <div id="finalStatsSummary"></div>
+        </div>
+      </div>
+
+      <button class="btn-green" onclick="restart()">Jogar novamente</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
